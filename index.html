@@ -1,165 +1,394 @@
-    <!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8">
   <meta
-    name="description"
-    content="IchiArc Studioは、暮らしに寄り添うシンプルで使いやすいアプリを開発しています。"
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
   >
 
-  <title>IchiArc Studio</title>
+  <title>IchiArc | NagiMoment</title>
+
+  <meta
+    name="description"
+    content="NagiMoment - Meditation Timer。心が凪ぐ時間を日常に届ける、シンプルな瞑想タイマーです。"
+  >
 
   <style>
+    :root {
+      --background: #f5faf9;
+      --surface: #ffffff;
+      --primary: #28786f;
+      --primary-dark: #1f5f58;
+      --primary-soft: #e2f1ee;
+      --text: #20312f;
+      --text-secondary: #61716e;
+      --border: #d9e6e3;
+      --shadow: 0 14px 40px rgba(32, 68, 63, 0.09);
+    }
+
     * {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      padding: 24px;
-      background: #f3f8f7;
-      color: #263330;
+      color: var(--text);
+      background:
+        radial-gradient(
+          circle at top,
+          #e5f3f1 0,
+          var(--background) 420px
+        );
       font-family:
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
         "Noto Sans JP",
+        "Hiragino Sans",
+        "Yu Gothic",
         sans-serif;
-      line-height: 1.7;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(100% - 32px, 820px);
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0 16px;
+    }
+
+    .developer-name {
+      margin: 0;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
     main {
-      width: 100%;
-      max-width: 720px;
-      margin: 40px auto;
-      padding: 40px;
-      background: #ffffff;
-      border: 1px solid #dce9e5;
-      border-radius: 20px;
-      box-shadow: 0 8px 28px rgba(28, 74, 63, 0.08);
+      padding: 20px 0 72px;
+    }
+
+    .hero {
+      padding: clamp(32px, 8vw, 64px);
+      text-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .app-mark {
+      display: grid;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 24px;
+      color: #ffffff;
+      background: linear-gradient(
+        145deg,
+        #4e9a90,
+        var(--primary-dark)
+      );
+      border-radius: 26px;
+      place-items: center;
+      box-shadow: 0 12px 24px rgba(40, 120, 111, 0.22);
+    }
+
+    .app-mark svg {
+      width: 58px;
+      height: 58px;
     }
 
     h1 {
-      margin-top: 0;
-      margin-bottom: 8px;
-      color: #397a6a;
-      font-size: 2rem;
+      margin: 0;
+      font-size: clamp(2rem, 8vw, 3.25rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
     }
 
-    h2 {
-      margin-top: 0;
-      color: #315e54;
-      font-size: 1.25rem;
+    .official-name {
+      margin: 12px 0 0;
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 3vw, 1.15rem);
     }
 
-    p {
-      margin: 12px 0;
-    }
-
-    section {
-      margin-top: 36px;
-      padding-top: 28px;
-      border-top: 1px solid #dce9e5;
-    }
-
-    .app-name {
+    .tagline {
+      margin: 28px 0 0;
+      color: var(--primary-dark);
+      font-size: clamp(1.3rem, 5vw, 1.75rem);
       font-weight: 700;
     }
 
+    .description {
+      max-width: 590px;
+      margin: 18px auto 0;
+      color: var(--text-secondary);
+    }
+
+    .english-description {
+      max-width: 590px;
+      margin: 12px auto 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
     .button {
-      display: inline-block;
-      margin-top: 12px;
-      padding: 12px 18px;
-      background: #397a6a;
-      color: #ffffff;
+      display: inline-flex;
+      min-height: 48px;
+      padding: 11px 22px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--primary);
+      border-radius: 999px;
+      font-weight: 700;
       text-decoration: none;
-      border-radius: 12px;
-      font-weight: 600;
+      transition:
+        background-color 160ms ease,
+        color 160ms ease,
+        transform 160ms ease;
     }
 
     .button:hover {
-      background: #2f685a;
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      color: #ffffff;
+      background: var(--primary);
+    }
+
+    .button-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .button-secondary {
+      color: var(--primary-dark);
+      background: #ffffff;
+    }
+
+    .button-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .section {
+      margin-top: 28px;
+      padding: clamp(24px, 6vw, 40px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .section p + p {
+      margin-top: 12px;
+    }
+
+    .contact-link {
+      color: var(--primary-dark);
+      font-weight: 700;
+      overflow-wrap: anywhere;
     }
 
     footer {
-      margin-top: 40px;
-      color: #64736f;
+      padding: 28px 0 40px;
+      color: var(--text-secondary);
       font-size: 0.9rem;
       text-align: center;
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 16px;
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 20px, 820px);
+      }
+
+      header {
+        padding-top: 20px;
       }
 
       main {
-        margin: 16px auto;
-        padding: 24px;
-        border-radius: 16px;
+        padding-top: 10px;
       }
 
-      h1 {
-        font-size: 1.7rem;
+      .hero {
+        border-radius: 22px;
+      }
+
+      .app-mark {
+        width: 76px;
+        height: 76px;
+        border-radius: 22px;
+      }
+
+      .app-mark svg {
+        width: 50px;
+        height: 50px;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .button {
+        transition: none;
       }
     }
   </style>
 </head>
 
 <body>
-  <main>
+  <div class="page">
     <header>
-      <h1>IchiArc Studio</h1>
-
-      <p>
-        暮らしに寄り添う、シンプルで使いやすいアプリを開発しています。
-      </p>
-
-      <p lang="en">
-        We create simple and thoughtful applications for everyday life.
-      </p>
+      <p class="developer-name">IchiArc</p>
     </header>
 
-    <section>
-      <h2>NagiMoment - Meditation Timer</h2>
+    <main>
+      <section class="hero" aria-labelledby="app-title">
+        <div class="app-mark" aria-hidden="true">
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="32" cy="18" r="6" fill="currentColor"/>
 
-      <p class="app-name">
-        凪刻（なぎとき）- 瞑想タイマー
-      </p>
+            <path
+              d="M22 42C24.5 34 28 30 32 30C36 30 39.5 34 42 42"
+              stroke="currentColor"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
 
-      <p>
-        日々の生活に瞑想を取り入れるための、シンプルな瞑想タイマーです。
-      </p>
+            <path
+              d="M16 46C21 43 26.3 42 32 42C37.7 42 43 43 48 46"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
 
-      <p lang="en">
-        A simple meditation timer designed to bring calm moments into everyday life.
-      </p>
+            <ellipse
+              cx="32"
+              cy="49"
+              rx="22"
+              ry="7"
+              stroke="currentColor"
+              stroke-width="2.5"
+              opacity="0.75"
+            />
+          </svg>
+        </div>
 
-      <a class="button" href="/nagimoment/privacy/">
-        プライバシーポリシー / Privacy Policy
-      </a>
-    </section>
+        <h1 id="app-title">NagiMoment</h1>
 
-    <section>
-      <h2>お問い合わせ / Contact</h2>
+        <p class="official-name">
+          NagiMoment - Meditation Timer
+        </p>
 
-      <p>
-        アプリに関するお問い合わせや不具合のご報告は、
-        以下のリンクからご連絡ください。
-      </p>  
+        <p class="tagline">
+          心が凪ぐ時間を、日常に。
+        </p>
 
-      <a
-        class="button"
-        href="mailto:ichi.studio81@gmail.com"
-      >
-        メールで問い合わせる / Contact by email
-      </a>
-    </section>
+        <p class="description">
+          瞑想時間の設定、BGM、通知、履歴管理を備えた、
+          シンプルで落ち着いて使える瞑想タイマーです。
+        </p>
+
+        <p class="english-description" lang="en">
+          A simple meditation timer designed to bring calm moments
+          into everyday life.
+        </p>
+
+        <div class="actions">
+          <a
+            class="button button-primary"
+            href="/nagimoment/privacy/"
+          >
+            プライバシーポリシー
+          </a>
+
+          <a
+            class="button button-secondary"
+            href="mailto:ichi.studio81@gmail.com"
+          >
+            お問い合わせ
+          </a>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="story-title">
+        <h2 id="story-title">名前に込めた思い</h2>
+
+        <p>
+          NagiMomentには、心が静かな凪へ戻る
+          「凪刻（なぎとき）」を日常に届けたい、
+          という思いを込めています。
+        </p>
+
+        <p lang="en">
+          NagiMoment represents a quiet moment in which the mind
+          settles like calm water.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="contact-title">
+        <h2 id="contact-title">お問い合わせ / Contact</h2>
+
+        <p>
+          アプリに関するお問い合わせや不具合のご報告は、
+          次のメールアドレスまでお願いします。
+        </p>
+
+        <p>
+          <a
+            class="contact-link"
+            href="mailto:ichi.studio81@gmail.com"
+          >
+            ichi.studio81@gmail.com
+          </a>
+        </p>
+      </section>
+    </main>
 
     <footer>
-      <p>&copy; 2026 IchiArc Studio</p>
+      © 2026 IchiArc
     </footer>
-  </main>
+  </div>
 </body>
 </html>
